@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Fotorealistischer 3D-Flugsimulator - Phase 1</title>
+    <!-- Three.js r128 global CDN (loaded synchronously before any other script) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        #debug-log {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 99999;
+            background: rgba(200, 0, 0, 0.9);
+            color: #fff;
+            font-family: monospace;
+            font-size: 11px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            max-width: 95vw;
+            word-break: break-all;
+            pointer-events: none;
+            display: none; /* Hidden by default unless error occurs */
+        }
+    </style>
+    <script>
+        window.addEventListener('error', function(e) {
+            let div = document.getElementById('debug-log');
+            if (!div) {
+                div = document.createElement('div');
+                div.id = 'debug-log';
+                document.body ? document.body.appendChild(div) : document.documentElement.appendChild(div);
+            }
+            div.style.display = 'block';
+            div.innerHTML += '<br>ERROR: ' + (e.message || e) + ' (' + (e.filename ? e.filename.split('/').pop() : '') + ':' + e.lineno + ')';
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            let div = document.getElementById('debug-log');
+            if (!div) {
+                div = document.createElement('div');
+                div.id = 'debug-log';
+                document.body ? document.body.appendChild(div) : document.documentElement.appendChild(div);
+            }
+            div.style.display = 'block';
+            div.innerHTML += '<br>PROMISE: ' + (e.reason ? e.reason.message || e.reason : e);
+        });
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="debug-log"></div>
+    <canvas id="glcanvas"></canvas>
+
+    <!-- Scripts in correct dependency order (loaded as regular global scripts) -->
+    <script src="terrain.js"></script>
+    <script src="aircraft.js"></script>
+    <script src="controls.js"></script>
+    <script src="hud.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
