@@ -16,3 +16,8 @@
 - **GLSL Shaders**: All GLSL float literals must include a decimal point (e.g., `1.0`, `0.0`) to prevent mobile WebGL shader compilation errors.
 
 
+
+## Strenge Anti-Bug- & Qualitaetsregeln (Pflicht)
+- Schreibe Dateien IMMER vollstaendig ohne Platzhalter.
+- Behalte alle Schnittstellen in window.SIM, window.Terrain, window.Aircraft, window.Controls, window.HUD und window.Sound exakt bei.
+- Fuehre am Ende JEDER Aufgabe zwingend node test.js aus.
