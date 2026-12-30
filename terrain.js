@@ -106,8 +106,70 @@ function initTerrain(scene) {
     terrainGroup.add(runwayMesh);
 
     scene.add(terrainGroup);
+
+    // Initialize 10 glowing rings in the alpine terrain
+    initRings(scene);
 }
 
-function updateTerrain(state) {
-    // Optional dynamic terrain updates if needed
+
+let rings = [];
+let collectedRings = 0;
+
+function initRings(scene) {
+    rings = [];
+    collectedRings = 0;
+    const ringGeo = new THREE.TorusGeometry(18, 1.5, 16, 32);
+    const ringMat = new THREE.MeshStandardMaterial({
+        color: 0x00ffff,
+        emissive: 0x0088cc,
+        roughness: 0.2,
+        metalness: 0.8
+    });
+
+    // 10 rings along a flight path in front of the start position (z: -200 to -2000)
+    for (let i = 0; i < 10; i++) {
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat.clone());
+        const x = Math.sin(i * 0.8) * 150;
+        const y = 330 - i * 10;
+        const z = -250 - i * 200;
+        ringMesh.position.set(x, y, z);
+        ringMesh.rotation.y = Math.sin(i * 0.5) * 0.3;
+        scene.add(ringMesh);
+        rings.push({
+            mesh: ringMesh,
+            collected: false,
+            position: new THREE.Vector3(x, y, z)
+        });
+    }
+
+    window.getRingScore = () => collectedRings;
+    window.getTotalRings = () => rings.length;
 }
+
+function updateRings(state, aircraft) {
+    if (!aircraft || !aircraft.position) return;
+    const acPos = aircraft.position;
+
+    for (let i = 0; i < rings.length; i++) {
+        const ring = rings[i];
+        if (!ring.collected) {
+            const dist = acPos.distanceTo(ring.position);
+            if (dist < 25) {
+                ring.collected = true;
+                collectedRings++;
+                // Visual feedback: turn green and fade / shrink or sink
+                ring.mesh.material.color.setHex(0x00ff00);
+                ring.mesh.material.emissive.setHex(0x00aa00);
+                // Scale animation or remove
+                ring.mesh.scale.set(1.2, 1.2, 1.2);
+            }
+        }
+    }
+}
+
+
+function updateTerrain(state) {
+    const aircraft = window.getAircraft ? window.getAircraft() : null;
+    updateRings(state, aircraft);
+}
+

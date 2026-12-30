@@ -44,6 +44,7 @@ function initHUD() {
             <div id="hud-flaps" style="padding:4px 8px;border:1px solid rgba(0,255,204,0.4);border-radius:3px;background:rgba(0,20,20,0.6);">FLAPS: 0%</div>
             <div id="hud-rudder" style="padding:4px 8px;border:1px solid rgba(0,255,204,0.4);border-radius:3px;background:rgba(0,20,20,0.6);">RUD: 0.0</div>
             <div id="hud-rev" style="padding:4px 8px;border:1px solid rgba(255,100,100,0.6);border-radius:3px;background:rgba(40,0,0,0.6);display:none;color:#ff6666;">REV</div>
+            <div id="hud-rings-container" style="padding:4px 8px;border:1px solid rgba(0,255,204,0.6);border-radius:3px;background:rgba(0,20,20,0.7);color:#00ffcc;">RINGS: <span id="hud-rings">0 / 10</span></div>
         </div>
     `;
     document.body.appendChild(c);
@@ -91,5 +92,9 @@ function updateHUD(state) {
     if (revEl) revEl.style.display = isRev ? 'block' : 'none';
     if (horizonSvg) {
         horizonSvg.setAttribute('transform', `rotate(${-roll} 0 0) translate(0 ${pitch * 2.5})`);
+    }
+    const ringsEl = document.getElementById('hud-rings');
+    if (ringsEl && window.getRingScore && window.getTotalRings) {
+        ringsEl.textContent = `${window.getRingScore()} / ${window.getTotalRings()}`;
     }
 }
