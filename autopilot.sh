@@ -35,10 +35,10 @@ while grep -q -- "- \[ \]" TASKS.md; do
 
     prev_completed=$(get_completed_tasks_count)
     echo "=== Current completed tasks count: $prev_completed ==="
-    echo "=== Starting Cline task execution (timeout 600s)... ==="
+    echo "=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ==="
 
     set +e
-    timeout 600s cline -y "Lies TASKS.md, arbeite den ersten offenen Punkt (- [ ]) durch alle 4 Studio-Rollen ab, teste mit node test.js, hake ihn als (- [x]) ab und mache git commit."
+    timeout 600s cline -y "Lies TASKS.md, arbeite den ersten offenen Punkt (- [ ]) durch alle 4 Studio-Rollen ab, teste mit node test.js, hake ihn als (- [x]) ab und mache git commit." < /dev/null
     cline_exit=$?
     set -e
 
@@ -49,6 +49,7 @@ while grep -q -- "- \[ \]" TASKS.md; do
         FAIL_COUNT=0
         echo "=== Pushing changes to git... ==="
         git push || echo "=== WARNING: git push failed (no network?), continuing... ==="
+        echo "=== Waiting 60 seconds before next task... ==="
         sleep 60
     else
         FAIL_COUNT=$((FAIL_COUNT + 1))
@@ -76,4 +77,5 @@ done
 echo "=== All tasks successfully completed! Final git push... ==="
 git push || echo "=== WARNING: Final git push failed (no network?), skipping... ==="
 echo "=== Autopilot completed successfully ==="
+
 
