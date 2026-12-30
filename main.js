@@ -74,23 +74,26 @@ function animate(now) {
     updateAircraft(state);
 
     // Direct render & Third-person chase camera
-    const aircraft = getAircraft();
-    if (aircraft && aircraft.mesh) {
-        state.speed = aircraft.getSpeedKMH();
+    const currentAircraft = getAircraft();
+    if (currentAircraft && currentAircraft.mesh) {
+        state.speed = currentAircraft.getSpeedKMH();
 
         // Chase camera follow (Third-Person)
         const idealOffset = new THREE.Vector3(0, 6, -22);
-        idealOffset.applyEuler(aircraft.mesh.rotation);
+        idealOffset.applyEuler(currentAircraft.mesh.rotation);
         const idealLookat = new THREE.Vector3(0, 2, 20);
-        idealLookat.applyEuler(aircraft.mesh.rotation);
-        idealLookat.add(aircraft.mesh.position);
+        idealLookat.applyEuler(currentAircraft.mesh.rotation);
+        idealLookat.add(currentAircraft.mesh.position);
 
-        camera.position.copy(aircraft.mesh.position).add(idealOffset);
+        camera.position.copy(currentAircraft.mesh.position).add(idealOffset);
         camera.lookAt(idealLookat);
     }
 
     // Update HUD
     updateHUD(state);
+
+    // Render 3D Scene
+    renderer.render(scene, camera);
 
     requestAnimationFrame(animate);
 }

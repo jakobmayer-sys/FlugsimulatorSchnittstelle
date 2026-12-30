@@ -33,11 +33,11 @@ function initControls(scene, camera, keys, pointerState) {
         keys[e.code] = false;
     });
 
-    // Touch / Pointer Drag handling for flight steering
+    // Touch / Pointer Drag handling for flight steering (Pitch & Roll/Rudder)
     let isDragging = false;
     let startX = 0, startY = 0;
     window.addEventListener('pointerdown', e => {
-        if (e.target.tagName === 'BUTTON' || e.target.closest('#pause-menu')) return;
+        if (e.target.tagName === 'BUTTON' || e.target.closest('#pause-menu') || e.target.closest('#controls-overlay')) return;
         isDragging = true;
         startX = e.clientX;
         startY = e.clientY;
@@ -54,7 +54,7 @@ function initControls(scene, camera, keys, pointerState) {
         if (aircraft) {
             aircraft.setRudder(rudderVal);
             if (aircraft.rotation) {
-                aircraft.rotation.x += pitchVal * 0.03;
+                aircraft.rotation.x = THREE.MathUtils.clamp(pitchVal * 0.8, -1.2, 1.2);
             }
         }
     });
@@ -62,7 +62,9 @@ function initControls(scene, camera, keys, pointerState) {
     window.addEventListener('pointerup', () => {
         isDragging = false;
         const aircraft = window.getAircraft ? window.getAircraft() : null;
-        if (aircraft) aircraft.setRudder(0);
+        if (aircraft) {
+            aircraft.setRudder(0);
+        }
     });
 
     // Create On-Screen Control Buttons for Touch / iPad & Desktop UI
@@ -215,4 +217,6 @@ function initControls(scene, camera, keys, pointerState) {
 
     document.body.appendChild(menuBtn);
     document.body.appendChild(menuModal);
+}
+
 

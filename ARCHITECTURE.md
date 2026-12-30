@@ -1,0 +1,14 @@
+# Flight Simulator Architecture Overview
+
+## Files & Core Responsibilities
+- **index.html**: Main HTML shell, CDN script (Three.js r128), error handlers, stylesheet link, script references.
+- **style.css**: Reset, responsive full-screen canvas (`#glcanvas`), glass buttons styling, touch-action none.
+- **terrain.js**: 3D procedural noise terrain (`TERRAIN_SIZE`, `SEGMENTS`), runway mesh, terrain generation & group.
+- **aircraft.js**: Aircraft types array (`businessjet`, `kampfjet`, `boeing747`, `frachter`), `Aircraft` physics class, controls (gear, flaps, rudder, throttle, reverse).
+- **controls.js**: Keyboard and touch/pointer event listeners, control button creation (`btn_gear`, `btn_flaps`, `btn_rev`, `btn_thr_up`, `btn_thr_down`, `btn_menu`), pause menu.
+- **hud.js**: Glass HUD overlay, speed/altitude/throttle displays, horizon pitch ladder SVG rotation.
+- **main.js**: Scene, camera, WebGLRenderer, animation loop (`animate`), resize handler, `window.APP` export.
+
+## Key Globals & Functions
+- **Globals**: `window.THREE`, `window.APP`, `window.getAircraft`, `window.setAircraftType`.
+- **Button IDs**: `btn_gear`, `btn_flaps`, `btn_rev`, `btn_thr_up`, `btn_thr_down`, `btn_menu`.

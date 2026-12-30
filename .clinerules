@@ -6,9 +6,13 @@
 3. **UI/UX Designer**: Builds Glass-HUD, 100vw x 100vh canvas, `pointer-events: none` on overlay containers, interactive control buttons with `pointer-events: auto`.
 4. **QA-Engineer**: Runs automated checks after every modification using `node test.js` to ensure syntax validity and required script/element integrity.
 
+## Development Workflow & Architecture
+- **Lies vor jeder Aufgabe zuerst `ARCHITECTURE.md` und aktualisiere sie, wenn du neue Funktionen oder IDs hinzufügst.**
+
 ## iPad Safari Performance & Compatibility Limits
 - **Pixel Ratio**: `renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))` (capped at 1.5 for high performance on mobile devices).
 - **Shadow Map**: 1024x1024 resolution shadow maps with `THREE.PCFSoftShadowMap`.
 - **Touch & Pointer Events**: Handled reliably via Pointer Events API (`setPointerCapture`, `pointerdown`, `pointermove`, `pointerup`), disabling default browser gestures (`touch-action: none`).
 - **GLSL Shaders**: All GLSL float literals must include a decimal point (e.g., `1.0`, `0.0`) to prevent mobile WebGL shader compilation errors.
+
 

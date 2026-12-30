@@ -1,0 +1,24 @@
+{
+  "name": "flugsimulatorschnittstelle",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jakobmayer-sys/FlugsimulatorSchnittstelle.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jakobmayer-sys/FlugsimulatorSchnittstelle/issues"
+  },
+  "homepage": "https://github.com/jakobmayer-sys/FlugsimulatorSchnittstelle#readme",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
