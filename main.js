@@ -3,6 +3,7 @@ const canvas = document.getElementById('glcanvas');
 // Scene & Lighting
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb); // Sky blue background
+scene.fog = new THREE.FogExp2(0x87ceeb, 0.00025); // Atmospheric exponential fog
 
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
 scene.add(ambientLight);

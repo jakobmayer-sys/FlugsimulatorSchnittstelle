@@ -83,8 +83,8 @@ function initTerrain(scene) {
 
     const material = new THREE.MeshStandardMaterial({
         color: 0x335533,
-        roughness: 0.8,
-        metalness: 0.1,
+        roughness: 0.65,
+        metalness: 0.15,
         flatShading: true
     });
 
