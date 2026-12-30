@@ -8,7 +8,7 @@
   4. `terrain.js`: Implementiere `window.Terrain = { init(scene), getHeightAt(x, z), update(aircraftPos) }`. Baue mit `window.THREE` einen Himmel mit `THREE.FogExp2(0x87ceeb, 0.00035)`, direktionales Sonnenlicht (Schatten `1024x1024`), ein großes Terrain-Mesh (`PlaneBufferGeometry` mit prozeduraler Höhenformel für flaches Tal um `(0,0)` und Alpenberge außen), Wasserflächen, prozedurale Low-Poly-Bäume sowie eine Start- und Landebahn von `z = +100` bis `z = -900` (Breite `36`, mit weißen Mittellinien und Schwellenmarkierungen auf Höhe `y = 0.05`).
   5. `main.js`: Initialisiere Renderer (`pixelRatio: Math.min(window.devicePixelRatio, 1.5)`), Szene, Kamera, Resize-Handler und `requestAnimationFrame`-Loop mit `deltaTime` (geclampt auf max. `0.05`s). Prüfe mit `node test.js` und dokumentiere alle Funktionen in `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 2 (Detaillierter prozeduraler 3D-Kampfjet & Nachbrenner):
+- [x] Aufgabe 2 (Detaillierter prozeduraler 3D-Kampfjet & Nachbrenner):
   Erstelle `aircraft.js` mit `window.Aircraft = { init(scene), update(dt, sim), getMesh(), getWorldPosition(), getForwardVector() }`.
   1. Baue einen Kampfjet (F-16 / Eurofighter-Stil) zu 100 % aus `window.THREE`-Geometrien (`CylinderGeometry`, `ConeGeometry`, `BoxGeometry`, `ExtrudeGeometry`) mit `MeshStandardMaterial` (metallic/roughness). KEINE externen `.glb`- oder Bild-Dateien!
   2. Exakte Ausrichtung: Die Nase des Jets zeigt in lokaler **`-Z`**-Richtung, oben ist **`+Y`**, rechte Tragfläche ist **`+X`**.

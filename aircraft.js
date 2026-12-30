@@ -2,6 +2,8 @@ window.Aircraft = {
     mesh: null,
     afterburnerMesh: null,
     gearGroup: null,
+    leftTrail: null,
+    rightTrail: null,
     
     init(scene) {
         const group = new THREE.Group();
@@ -71,6 +73,20 @@ window.Aircraft = {
         const rightMissile = new THREE.Mesh(missileGeo, missileMat);
         rightMissile.position.set(6.6, -0.2, 0);
         group.add(rightMissile);
+
+        const trailGeo = new THREE.ConeGeometry(0.2, 2.0, 6);
+        trailGeo.rotateX(Math.PI / 2);
+        const trailMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 });
+        
+        const leftTrail = new THREE.Mesh(trailGeo, trailMat);
+        leftTrail.position.set(-6.6, 0, -1.5);
+        group.add(leftTrail);
+        this.leftTrail = leftTrail;
+
+        const rightTrail = new THREE.Mesh(trailGeo, trailMat);
+        rightTrail.position.set(6.6, 0, -1.5);
+        group.add(rightTrail);
+        this.rightTrail = rightTrail;
 
         const tailFinGeo = new THREE.BoxGeometry(0.15, 2.2, 2.0);
         tailFinGeo.translate(0, 1.1, 2.5);
@@ -157,6 +173,20 @@ window.Aircraft = {
             } else {
                 this.afterburnerMesh.material.opacity = 0.0;
                 this.afterburnerMesh.scale.set(1, 1, 0);
+            }
+        }
+
+        if (this.leftTrail && this.rightTrail) {
+            if (sim.speed > 200) {
+                const alpha = Math.min((sim.speed - 200) / 100, 0.7);
+                this.leftTrail.material.opacity = alpha;
+                this.rightTrail.material.opacity = alpha;
+                const sc = 0.6 + Math.random() * 0.4;
+                this.leftTrail.scale.set(sc, sc, sc * (sim.speed / 200));
+                this.rightTrail.scale.set(sc, sc, sc * (sim.speed / 200));
+            } else {
+                this.leftTrail.material.opacity = 0.0;
+                this.rightTrail.material.opacity = 0.0;
             }
         }
     },
