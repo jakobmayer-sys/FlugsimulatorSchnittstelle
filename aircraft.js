@@ -219,6 +219,9 @@ class Aircraft {
         this.rudder = THREE.MathUtils.lerp(this.rudder, this.targetRudder, 5.0 * dt);
         this.throttle = THREE.MathUtils.lerp(this.throttle, this.targetThrottle, 8.0 * dt);
 
+        // Web Audio API Engine Sound Update
+        this._updateAudio();
+
         // Visuelles Fahrwerk
         if (this.gearMesh) {
             this.gearMesh.visible = this.gear > 0.05;
@@ -263,6 +266,52 @@ class Aircraft {
         this.speed = airspeed * 36.0;
 
         return;
+    }
+
+    _initAudio() {
+        if (this.audioCtx) return;
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            this.audioCtx = new AudioContext();
+            
+            this.oscillator = this.audioCtx.createOscillator();
+            this.oscillator.type = 'sawtooth';
+            this.oscillator.frequency.setValueAtTime(60, this.audioCtx.currentTime);
+
+            this.filter = this.audioCtx.createBiquadFilter();
+            this.filter.type = 'lowpass';
+            this.filter.frequency.setValueAtTime(500, this.audioCtx.currentTime);
+
+            this.gainNode = this.audioCtx.createGain();
+            this.gainNode.gain.setValueAtTime(0.0, this.audioCtx.currentTime);
+
+            this.oscillator.connect(this.filter);
+            this.filter.connect(this.gainNode);
+            this.gainNode.connect(this.audioCtx.destination);
+
+            this.oscillator.start();
+        } catch (e) {
+            // Audio context blocked until user interaction or not supported
+        }
+    }
+
+    _updateAudio() {
+        if (!this.audioCtx) {
+            this._initAudio();
+            return;
+        }
+        if (this.audioCtx.state === 'suspended') {
+            this.audioCtx.resume().catch(() => {});
+        }
+        if (this.oscillator && this.gainNode) {
+            const throttle = this.throttle || 0;
+            const targetFreq = 50 + throttle * 220 + (this.reverse ? 40 : 0);
+            this.oscillator.frequency.setTargetAtTime(targetFreq, this.audioCtx.currentTime, 0.1);
+            
+            const targetGain = 0.02 + throttle * 0.12;
+            this.gainNode.gain.setTargetAtTime(targetGain, this.audioCtx.currentTime, 0.1);
+        }
     }
 }
 
