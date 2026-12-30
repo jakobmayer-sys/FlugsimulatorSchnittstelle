@@ -112,46 +112,41 @@ class Aircraft {
         const { length, width, height } = this.type.size;
         const color = this.type.color;
 
-        // Rumpf (Hauptkörper entlang Z-Achse)
-        const fuselageGeo = new CylinderGeometry(length * 0.35, length * 0.35, length, 12);
-        fuselageGeo.rotateX(Math.PI / 2);
-        const fuselageMat = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.2 });
-        const fuselage = new THREE.Mesh(fuselageGeo, fuselageMat);
-        fuselage.castShadow = true;
-        fuselage.receiveShadow = true;
-        group.add(fuselage);
-
-        // Cockpit (vorn auf -Z)
-        const cockpitGeo = new SphereGeometry(height * 0.6, 12, 12);
-        const cockpitMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.9, roughness: 0.05, transparent: true, opacity: 0.85 });
-        const cockpit = new THREE.Mesh(cockpitGeo, cockpitMat);
-        cockpit.position.set(0, height * 0.6, -length * 0.3);
-        cockpit.castShadow = true;
-        group.add(cockpit);
-
-        // Tragflächen
-        const wingGeo = new BoxGeometry(width, height * 0.3, length * 0.5);
-        const wingMat = new THREE.MeshStandardMaterial({ color: color * 0.85, metalness: 0.5, roughness: 0.25 });
-        const wings = new THREE.Mesh(wingGeo, wingMat);
-        wings.position.set(0, height * 0.2, 0);
-        wings.castShadow = true;
-        group.add(wings);
-
-        // Höhenruder (am Heck auf +Z)
-        const tailGeo = new BoxGeometry(width * 0.5, height * 0.5, length * 0.25);
-        const tailMat = new THREE.MeshStandardMaterial({ color: color * 0.8, metalness: 0.4, roughness: 0.3 });
-        const tail = new THREE.Mesh(tailGeo, tailMat);
-        tail.position.set(0, height * 0.6, length * 0.45);
-        tail.castShadow = true;
-        group.add(tail);
-
-        // Seitenruder (beweglich am Heck auf +Z)
-        const rudderGeo = new BoxGeometry(width * 0.15, height * 0.4, length * 0.15);
-        const rudderMat = new THREE.MeshStandardMaterial({ color: color * 0.75, metalness: 0.4, roughness: 0.3 });
-        this.rudderMesh = new THREE.Mesh(rudderGeo, rudderMat);
-        this.rudderMesh.position.set(0, height * 0.7, length * 0.48);
-        this.rudderMesh.castShadow = true;
-        group.add(this.rudderMesh);
+        // Load GLTF model via THREE.GLTFLoader
+        if (typeof THREE.GLTFLoader !== 'undefined') {
+            const loader = new THREE.GLTFLoader();
+            loader.load('assets/aircraft.glb', (gltf) => {
+                const model = gltf.scene;
+                model.scale.set(2, 2, 2);
+                model.rotation.y = Math.PI; // Aligned on -Z
+                model.traverse((child) => {
+                    if (child.isMesh) {
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                    }
+                });
+                group.add(model);
+            }, undefined, (err) => {
+                console.warn('Could not load assets/aircraft.glb, using procedural fallback:', err);
+                // Fallback procedural fuselage
+                const fuselageGeo = new CylinderGeometry(length * 0.35, length * 0.35, length, 12);
+                fuselageGeo.rotateX(Math.PI / 2);
+                const fuselageMat = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.2 });
+                const fuselage = new THREE.Mesh(fuselageGeo, fuselageMat);
+                fuselage.castShadow = true;
+                fuselage.receiveShadow = true;
+                group.add(fuselage);
+            });
+        } else {
+            // Fallback procedural fuselage
+            const fuselageGeo = new CylinderGeometry(length * 0.35, length * 0.35, length, 12);
+            fuselageGeo.rotateX(Math.PI / 2);
+            const fuselageMat = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.2 });
+            const fuselage = new THREE.Mesh(fuselageGeo, fuselageMat);
+            fuselage.castShadow = true;
+            fuselage.receiveShadow = true;
+            group.add(fuselage);
+        }
 
         // Fahrwerk
         const gearGeo = new BoxGeometry(height * 0.2, height * 0.6, height * 0.2);
@@ -162,17 +157,13 @@ class Aircraft {
         this.gearMesh.castShadow = true;
         group.add(this.gearMesh);
 
-        // Triebwerksdüsen (am Heck)
-        const engineGeo = new CylinderGeometry(height * 0.25, height * 0.2, height * 0.8, 8);
-        engineGeo.rotateZ(Math.PI / 2);
-        const engineMat = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.9, roughness: 0.1 });
-        const engineL = new THREE.Mesh(engineGeo, engineMat);
-        engineL.position.set(-width * 0.45, height * 0.3, length * 0.35);
-        engineL.castShadow = true;
-        group.add(engineL);
-        const engineR = engineL.clone();
-        engineR.position.set(width * 0.45, height * 0.3, length * 0.35);
-        group.add(engineR);
+        // Seitenruder (beweglich am Heck auf +Z)
+        const rudderGeo = new BoxGeometry(width * 0.15, height * 0.4, length * 0.15);
+        const rudderMat = new THREE.MeshStandardMaterial({ color: color * 0.75, metalness: 0.4, roughness: 0.3 });
+        this.rudderMesh = new THREE.Mesh(rudderGeo, rudderMat);
+        this.rudderMesh.position.set(0, height * 0.7, length * 0.48);
+        this.rudderMesh.castShadow = true;
+        group.add(this.rudderMesh);
 
         // Nachbrenner (Afterburner) Flammendüsen am Heck bei THR > 80%
         this.afterburners = [];
