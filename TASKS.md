@@ -1,6 +1,6 @@
 # Flight Simulator Studio – Master Sprint Plan (Neuaufbau + Grafik-Ultra)
 
-- [ ] Aufgabe 1 (HTML, CSS, globale Architektur & 3D-Landschaft):
+- [x] Aufgabe 1 (HTML, CSS, globale Architektur & 3D-Landschaft):
   Erstelle `index.html`, `style.css`, `terrain.js` und `main.js`.
   1. `index.html`: Lade Three.js r128 über CDN (`https://cloudflare.com`) und binde danach in exakter Reihenfolge `terrain.js`, `aircraft.js`, `controls.js`, `hud.js`, `main.js` per `<script>` ein (KEIN `type="module"`, KEIN `import`/`export`). Definiere `<canvas id="sim-canvas">` sowie die HUD-Container (`#hud-layer`, `#touch-zone`, `#controls-bar`, `#crash-modal`).
   2. `style.css`: `html, body { margin: 0; padding: 0; overflow: hidden; touch-action: none; user-select: none; background: #0a192f; }`. Setze `#hud-layer { position: fixed; inset: 0; pointer-events: none; z-index: 10; }` und gib allen interaktiven Buttons und `#touch-zone` explizit `pointer-events: auto;`.

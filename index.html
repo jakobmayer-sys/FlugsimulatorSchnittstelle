@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flugsimulator Studio - Ultra 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <canvas id="sim-canvas"></canvas>
+    
+    <div id="hud-layer">
+        <div id="touch-zone">
+            <div id="joystick-knob"></div>
+        </div>
+        <div id="controls-bar">
+            <button id="btn_thr_up" class="hud-btn">THR +</button>
+            <button id="btn_thr_down" class="hud-btn">THR -</button>
+            <button id="btn_gear" class="hud-btn">GEAR</button>
+            <button id="btn_flaps" class="hud-btn">FLAPS</button>
+            <button id="btn_rev" class="hud-btn">REV</button>
+            <button id="btn_menu" class="hud-btn">CAM</button>
+        </div>
+        <div id="crash-modal" style="display:none;">
+            <h2>ABGESTÜRZT</h2>
+            <p>Das Flugzeug wurde beschädigt.</p>
+            <button id="btn_reset" class="hud-btn">NEUSTART</button>
+        </div>
+    </div>
+
+    <script src="terrain.js"></script>
+    <script src="aircraft.js"></script>
+    <script src="controls.js"></script>
+    <script src="hud.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
