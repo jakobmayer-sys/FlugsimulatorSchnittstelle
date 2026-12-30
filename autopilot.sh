@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -Euo pipefail
 
 LOCK_FILE="/tmp/autopilot.lock"
 
@@ -15,7 +15,7 @@ trap 'rm -f "$LOCK_FILE"; echo "=== Autopilot exited ==="' EXIT
 FAIL_COUNT=0
 
 get_completed_tasks_count() {
-    grep -o -- "- \[x\]" TASKS.md | wc -l
+    grep -o -- "- \[x\]" TASKS.md 2>/dev/null | wc -l | tr -d '[:space:]'
 }
 
 echo "=== Autopilot started with bulletproof resilience ==="

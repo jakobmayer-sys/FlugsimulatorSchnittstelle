@@ -78,10 +78,10 @@ function animate(now) {
     if (currentAircraft && currentAircraft.mesh) {
         state.speed = currentAircraft.getSpeedKMH();
 
-        // Chase camera follow (Third-Person)
-        const idealOffset = new THREE.Vector3(0, 6, -22);
+        // Chase camera follow (Third-Person) for -Z forward flight
+        const idealOffset = new THREE.Vector3(0, 6, 22);
         idealOffset.applyEuler(currentAircraft.mesh.rotation);
-        const idealLookat = new THREE.Vector3(0, 2, 20);
+        const idealLookat = new THREE.Vector3(0, 2, -20);
         idealLookat.applyEuler(currentAircraft.mesh.rotation);
         idealLookat.add(currentAircraft.mesh.position);
 
