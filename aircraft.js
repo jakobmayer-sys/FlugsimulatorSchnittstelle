@@ -8,9 +8,30 @@ window.Aircraft = {
     init(scene) {
         const group = new THREE.Group();
 
+        const bCanvas = document.createElement('canvas');
+        bCanvas.width = 512; bCanvas.height = 512;
+        const bCtx = bCanvas.getContext('2d');
+        bCtx.fillStyle = '#3b4252';
+        bCtx.fillRect(0, 0, 512, 512);
+        bCtx.strokeStyle = '#2e3440';
+        bCtx.lineWidth = 3;
+        bCtx.strokeRect(20, 20, 220, 220);
+        bCtx.strokeRect(260, 20, 230, 220);
+        bCtx.strokeRect(20, 260, 470, 230);
+        bCtx.fillStyle = '#4c566a';
+        for (let x = 30; x < 230; x += 25) {
+            bCtx.fillRect(x, 20, 3, 3);
+            bCtx.fillRect(x, 240, 3, 3);
+        }
+        const bodyTex = new THREE.CanvasTexture(bCanvas);
+        bodyTex.wrapS = THREE.RepeatWrapping;
+        bodyTex.wrapT = THREE.RepeatWrapping;
+        bodyTex.repeat.set(2, 4);
+        bodyTex.anisotropy = 4;
+
         const bodyGeo = new THREE.CylinderGeometry(0.8, 1.4, 8, 12);
         bodyGeo.rotateX(Math.PI / 2);
-        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x3b4252, metalness: 0.8, roughness: 0.25 });
+        const bodyMat = new THREE.MeshStandardMaterial({ map: bodyTex, metalness: 0.75, roughness: 0.28 });
         const body = new THREE.Mesh(bodyGeo, bodyMat);
         body.castShadow = true;
         body.receiveShadow = true;

@@ -3,6 +3,8 @@ window.Terrain = {
     activeRingIndex: 0,
     targets: [],
     projectiles: [],
+    explosions: [],
+    clouds: [],
     sceneRef: null,
 
     init(scene) {
@@ -25,6 +27,60 @@ window.Terrain = {
         dirLight.shadow.camera.top = d;
         dirLight.shadow.camera.bottom = -d;
         scene.add(dirLight);
+
+        // Sky Dome with Gradient Canvas
+        const skyCanvas = document.createElement('canvas');
+        skyCanvas.width = 512; skyCanvas.height = 512;
+        const sCtx = skyCanvas.getContext('2d');
+        const gradient = sCtx.createLinearGradient(0, 0, 0, 512);
+        gradient.addColorStop(0.0, '#0f2b46');
+        gradient.addColorStop(0.5, '#315f8c');
+        gradient.addColorStop(1.0, '#87ceeb');
+        sCtx.fillStyle = gradient;
+        sCtx.fillRect(0, 0, 512, 512);
+        const skyTex = new THREE.CanvasTexture(skyCanvas);
+        const domeGeo = new THREE.SphereGeometry(3500, 32, 15);
+        const domeMat = new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide });
+        const skyDome = new THREE.Mesh(domeGeo, domeMat);
+        scene.add(skyDome);
+
+        // Procedural Volumetric Clouds
+        this.clouds = [];
+        const cloudMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            roughness: 0.9,
+            metalness: 0.1,
+            transparent: true,
+            opacity: 0.75,
+            flatShading: true
+        });
+        const cloudGeos = [
+            new THREE.BoxGeometry(40, 15, 25),
+            new THREE.SphereGeometry(20, 7, 7),
+            new THREE.CylinderGeometry(15, 25, 15, 7)
+        ];
+        for (let c = 0; c < 28; c++) {
+            const cloudGroup = new THREE.Group();
+            const partsCount = 4 + Math.floor(Math.random() * 4);
+            for (let p = 0; p < partsCount; p++) {
+                const geo = cloudGeos[Math.floor(Math.random() * cloudGeos.length)];
+                const mesh = new THREE.Mesh(geo, cloudMat);
+                mesh.position.set(
+                    (Math.random() - 0.5) * 80,
+                    (Math.random() - 0.5) * 10,
+                    (Math.random() - 0.5) * 80
+                );
+                const sc = 0.6 + Math.random() * 0.8;
+                mesh.scale.set(sc, sc, sc);
+                cloudGroup.add(mesh);
+            }
+            const x = (Math.random() - 0.5) * 6000;
+            const z = (Math.random() - 0.5) * 6000;
+            const y = 250 + Math.random() * 350;
+            cloudGroup.position.set(x, y, z);
+            scene.add(cloudGroup);
+            this.clouds.push({ group: cloudGroup, speedX: 2.0 + Math.random() * 3.0 });
+        }
 
         const geo = new THREE.PlaneGeometry(10000, 10000, 128, 128);
         geo.rotateX(-Math.PI / 2);
@@ -51,10 +107,52 @@ window.Terrain = {
         terrainMesh.receiveShadow = true;
         scene.add(terrainMesh);
 
+        // Procedural Water Plane
+        const waterGeo = new THREE.PlaneGeometry(10000, 10000);
+        waterGeo.rotateX(-Math.PI / 2);
+        const waterMat = new THREE.MeshStandardMaterial({
+            color: 0x1e3a5f,
+            roughness: 0.15,
+            metalness: 0.8,
+            transparent: true,
+            opacity: 0.85
+        });
+        const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+        waterMesh.position.set(0, -2.0, 0);
+        scene.add(waterMesh);
+
+        // Procedural Runway Texture & Mesh
+        const rCanvas = document.createElement('canvas');
+        rCanvas.width = 512; rCanvas.height = 2048;
+        const rCtx = rCanvas.getContext('2d');
+        rCtx.fillStyle = '#22252a';
+        rCtx.fillRect(0, 0, 512, 2048);
+        for (let i = 0; i < 20000; i++) {
+            const rx = Math.random() * 512;
+            const ry = Math.random() * 2048;
+            rCtx.fillStyle = Math.random() > 0.5 ? '#1a1d22' : '#2b3038';
+            rCtx.fillRect(rx, ry, 2, 2);
+        }
+        rCtx.fillStyle = '#ffffff';
+        rCtx.fillRect(248, 0, 16, 2048);
+        for (let y = 0; y < 2048; y += 40) {
+            rCtx.fillStyle = '#111317';
+            rCtx.fillRect(244, y, 24, 20);
+        }
+        rCtx.fillStyle = '#ffffff';
+        for (let x = 30; x < 480; x += 35) {
+            rCtx.fillRect(x, 20, 25, 60);
+            rCtx.fillRect(x, 1968, 25, 60);
+        }
+        const runwayTex = new THREE.CanvasTexture(rCanvas);
+        runwayTex.wrapS = THREE.RepeatWrapping;
+        runwayTex.wrapT = THREE.RepeatWrapping;
+        runwayTex.anisotropy = 4;
+
         const runwayGeo = new THREE.PlaneGeometry(36, 1000);
         runwayGeo.rotateX(-Math.PI / 2);
         const runwayMat = new THREE.MeshStandardMaterial({
-            color: 0x222222,
+            map: runwayTex,
             roughness: 0.6,
             metalness: 0.2
         });
@@ -62,13 +160,6 @@ window.Terrain = {
         runway.position.set(0, 0.05, -400);
         runway.receiveShadow = true;
         scene.add(runway);
-
-        const lineGeo = new THREE.PlaneGeometry(1.5, 900);
-        lineGeo.rotateX(-Math.PI / 2);
-        const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const runwayLine = new THREE.Mesh(lineGeo, lineMat);
-        runwayLine.position.set(0, 0.08, -400);
-        scene.add(runwayLine);
 
         this.rings = [];
         this.activeRingIndex = 0;
@@ -179,6 +270,13 @@ window.Terrain = {
     },
 
     update(aircraftPos, dt = 0.016) {
+        if (this.clouds) {
+            for (const cl of this.clouds) {
+                cl.group.position.x += cl.speedX * dt;
+                if (cl.group.position.x > 3000) cl.group.position.x = -3000;
+            }
+        }
+
         if (this.rings && this.activeRingIndex < this.rings.length) {
             const activeRing = this.rings[this.activeRingIndex];
             const dist = aircraftPos.distanceTo(activeRing.position);

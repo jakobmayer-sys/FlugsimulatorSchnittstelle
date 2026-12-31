@@ -49,7 +49,7 @@
   3. Web-Audio-Synthesizer (`sound.js`, vor `main.js` in `index.html` eingebunden): Erzeuge beim ersten Touch/Klick einen `AudioContext` (für iPad Safari entsperrt!) mit prozeduralem Triebwerks-Rauschen/Turbinenton (Tonhöhe & Lautstärke abhängig von `sim.throttle`), Nachbrenner-Grollen, Maschinengewehr-/Raketen-Sound und Ring-Durchflug-Signalton. Keine externen Audiodateien!
   4. Prüfe mit `node test.js` und aktualisiere `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 6 (Grafik-Ultra-Boost fuer iPad Safari):
+- [x] Aufgabe 6 (Grafik-Ultra-Boost fuer iPad Safari):
   Veredle die gesamte Optik ohne Performance-Verlust (weiterhin `pixelRatio <= 1.5` und keine externen Dateien):
   1. Renderer-Licht & Farben: Aktiviere `renderer.toneMapping = THREE.ACESFilmicToneMapping` (`toneMappingExposure = 1.15`), `renderer.outputEncoding = THREE.sRGBEncoding` und kombiniere `THREE.HemisphereLight(0x87ceeb, 0x3b5323, 0.65)` mit dem direktionalen Sonnenlicht.
   2. Prozedurale Canvas-Texturen: Erzeuge per JavaScript-Canvas scharfe Texturen für:
@@ -59,7 +59,7 @@
   3. Sky-Dome & Wolken: Baue eine große Himmelskuppel mit sanftem Vertikal-Farbverlauf (Tiefblau im Zenit -> helles Horizont-Blau, GLSL-Floats immer mit Dezimalpunkt wie `1.0`) und platziere 25–30 volumetrisch wirkende, sanft ziehende Low-Poly-Wolken-Gruppen am Himmel, durch die man hindurchfliegen kann.
   4. Prüfe mit `node test.js` und aktualisiere `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 7 (End-to-End-Stabilität, iPad-Safari-Feinschliff & Abschlusstest):
+- [x] Aufgabe 7 (End-to-End-Stabilität, iPad-Safari-Feinschliff & Abschlusstest):
   1. Prüfe alle Dateien (`index.html`, `style.css`, `terrain.js`, `aircraft.js`, `controls.js`, `hud.js`, `sound.js`, `main.js`) auf:
      - Keine Console-Errors oder `undefined`-Zugriffe.
      - Sauberes Verhalten beim Drehen des iPads (`window.addEventListener('resize', ...)`).
