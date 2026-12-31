@@ -15,7 +15,7 @@
   3. Bauteile: Stromlinienförmiger Rumpf, spitzer Radom-Bug, getönte Cockpit-Haube, gepfeilte Delta-Flügel mit Positionslichtern (rot links, grün rechts), doppeltes Seitenleitwerk, Höhenruder, Raketen an den Flügelspitzen sowie ein einziehbares Dreibein-Fahrwerk (sichtbar wenn `sim.gearDown === true`, Höhe der Räder exakt `2.2` Einheiten unter dem Rumpfzentrum, sodass der Jet bei `y = 2.2` sauber auf der Landebahn steht).
   4. Effekte: Animierter glühender Nachbrenner-Kegel am Heck (skaliert und flackert bei `sim.throttle > 0.75`) sowie dynamische Flügelspitzen-Kondensstreifen bei hoher Geschwindigkeit. Prüfe mit `node test.js` und aktualisiere `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 3 (Flugphysik & präzise iPad-Safari-Touch-Steuerung):
+- [x] Aufgabe 3 (Flugphysik & präzise iPad-Safari-Touch-Steuerung):
   Erstelle `controls.js` mit `window.Controls = { init(sim), update(dt, sim) }` und verbinde es in `main.js`.
   1. Virtueller Touch-Joystick (`#touch-zone` unten links, `180x180px`, sichtbarer halbtransparenter Kreis + bewegliches Steuerknüppel-Knob-Element): Nutze `pointerdown`, `pointermove`, `pointerup`, `pointercancel` mit `e.preventDefault()` und `el.setPointerCapture(e.pointerId)`. Horizontale Auslenkung steuert `rollRate` (Links/Rechts neigen), vertikale Auslenkung steuert `pitchRate` (Ziehen = Nase hoch, Drücken = Nase runter). Beim Loslassen springt der Stick sanft auf `(0, 0)` zurück.
   2. Tastatur-Fallback für Desktop/Tests: `W/S` oder `ArrowUp/ArrowDown` für Pitch, `A/D` oder `ArrowLeft/ArrowRight` für Roll, `Q/E` für Seitenruder (Yaw), `Shift/Control` für Schub, `G` für Fahrwerk, `F` für Klappen, `C` für Kamera.

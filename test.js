@@ -91,6 +91,7 @@ server.listen(5502, async () => {
     if (fs.readFileSync("TASKS.md","utf8").includes("[x] Aufgabe 3")) {
       await page.keyboard.down("Shift"); await page.keyboard.down("ArrowRight"); await page.waitForTimeout(500); await page.keyboard.up("Shift"); await page.keyboard.up("ArrowRight");
       const p = await page.evaluate(() => ({ t: window.SIM.throttle, s: window.SIM.speed, r: window.SIM.roll }));
+      console.log('SIM state after input:', p);
       if (p.t === 0 && p.s === 0 && p.r === 0) throw new Error("Steuerung reagiert nicht");
       console.log("[PASS] Live Flight & Controls test passed");
     }
