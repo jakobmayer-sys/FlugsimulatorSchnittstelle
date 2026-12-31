@@ -11,6 +11,20 @@
     <canvas id="sim-canvas"></canvas>
     
     <div id="hud-layer">
+        <div id="hud-badges">
+            <span id="badge_gear">GEAR: DN</span>
+            <span id="badge_flaps">FLAPS: 0%</span>
+            <span id="badge_rings">RINGS: 0/10</span>
+            <span id="badge_score">SCORE: 0</span>
+        </div>
+        <div id="hud-spd-ladder">SPD: <span id="val_spd">0</span> kts</div>
+        <div id="hud-alt-ladder">ALT: <span id="val_alt">0</span> ft</div>
+        <div id="hud-compass-band">HDG: <span id="val_hdg">000°</span></div>
+        <div id="hud-crosshair">+</div>
+        <div id="hud-artificial-horizon">
+            <div id="horizon-indicator"></div>
+        </div>
+
         <div id="touch-zone">
             <div id="joystick-knob"></div>
         </div>
@@ -20,7 +34,8 @@
             <button id="btn_gear" class="hud-btn">GEAR</button>
             <button id="btn_flaps" class="hud-btn">FLAPS</button>
             <button id="btn_rev" class="hud-btn">REV</button>
-            <button id="btn_menu" class="hud-btn">CAM</button>
+            <button id="btn_cam" class="hud-btn">CAM</button>
+            <button id="btn_fire" class="hud-btn">FIRE</button>
         </div>
         <div id="crash-modal" style="display:none;">
             <h2>ABGESTÜRZT</h2>

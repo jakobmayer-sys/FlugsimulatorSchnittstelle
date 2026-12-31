@@ -26,7 +26,7 @@
      - Kollisions- & Lande-Check über `Terrain.getHeightAt(x, z)`: Sanftes Aufsetzen auf der Landebahn mit `gearDown === true` und geringer Sinkrate landet sicher; Aufprall im Gelände oder ohne Fahrwerk setzt `sim.crashed = true` und zeigt `#crash-modal` mit einem funktionierenden Neustart-Button (`Reset`).
   4. Prüfe mit `node test.js` und aktualisiere `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 4 (Kampfjet-HUD, Buttons & 3 Kamera-Modi):
+- [x] Aufgabe 4 (Kampfjet-HUD, Buttons & 3 Kamera-Modi):
   Erstelle `hud.js` mit `window.HUD = { init(sim), update(dt, sim) }` und verfeinere `style.css`.
   1. HUD-Anzeigen (grün/cyan `#00ffcc` mit leichtem Text-Shadow für beste Lesbarkeit vor hellem Himmel):
      - Links: Geschwindigkeits-Leiter (`SPD` in Knoten).

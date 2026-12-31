@@ -62,10 +62,29 @@ function animate(timestamp) {
 
         const jetMesh = Aircraft.getMesh();
         if (jetMesh) {
-            const camOffset = new THREE.Vector3(0, 5, 15);
-            camOffset.applyQuaternion(jetMesh.quaternion);
-            camera.position.copy(jetMesh.position).add(camOffset);
-            camera.lookAt(jetMesh.position.clone().add(new THREE.Vector3(0, 1, 0)));
+            let camOffset = new THREE.Vector3(0, 5, 15);
+            let lookOffset = new THREE.Vector3(0, 1, 0);
+            if (window.SIM.cameraMode === 1) {
+                camOffset.set(0, 1.2, -0.5);
+                lookOffset.set(0, 1.2, -10);
+            } else if (window.SIM.cameraMode === 2) {
+                camOffset.set(25, 10, 25);
+                lookOffset.set(0, 0, 0);
+            } else {
+                camOffset.set(0, 5, 15);
+                lookOffset.set(0, 1, 0);
+            }
+
+            const targetPos = jetMesh.position.clone();
+            if (window.SIM.cameraMode === 2) {
+                camera.position.copy(targetPos).add(camOffset);
+                camera.lookAt(targetPos);
+            } else {
+                camOffset.applyQuaternion(jetMesh.quaternion);
+                camera.position.copy(targetPos).add(camOffset);
+                const lookTarget = targetPos.clone().add(lookOffset.clone().applyQuaternion(jetMesh.quaternion));
+                camera.lookAt(lookTarget);
+            }
         }
     }
 

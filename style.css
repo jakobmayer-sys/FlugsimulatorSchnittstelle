@@ -23,6 +23,99 @@ html, body {
     z-index: 10;
 }
 
+#hud-badges {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #00ffcc;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 4px #00ffcc;
+    pointer-events: none;
+}
+
+#hud-spd-ladder {
+    position: absolute;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    color: #00ffcc;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 4px #00ffcc;
+    border-left: 3px solid #00ffcc;
+    padding-left: 8px;
+    pointer-events: none;
+}
+
+#hud-alt-ladder {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    color: #00ffcc;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 4px #00ffcc;
+    border-right: 3px solid #00ffcc;
+    padding-right: 8px;
+    text-align: right;
+    pointer-events: none;
+}
+
+#hud-compass-band {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00ffcc;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 4px #00ffcc;
+    border-bottom: 2px solid #00ffcc;
+    padding-bottom: 4px;
+    pointer-events: none;
+}
+
+#hud-crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00ffcc;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 6px #00ffcc;
+    pointer-events: none;
+}
+
+#hud-artificial-horizon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(0, 255, 204, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#horizon-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160px;
+    height: 4px;
+    background: #00ffcc;
+    transform-origin: center center;
+    box-shadow: 0 0 6px #00ffcc;
+}
+
 #touch-zone {
     position: absolute;
     bottom: 20px;
