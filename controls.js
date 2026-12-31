@@ -32,6 +32,14 @@ window.Controls = {
             if (e.key === 'g' || e.key === 'G') sim.gearDown = !sim.gearDown;
             if (e.key === 'f' || e.key === 'F') sim.flaps = sim.flaps === 0 ? 0.5 : (sim.flaps === 0.5 ? 1.0 : 0);
             if (e.key === 'c' || e.key === 'C') sim.cameraMode = (sim.cameraMode + 1) % 3;
+            if (e.code === 'Space' || e.key === ' ') {
+                e.preventDefault();
+                const mesh = Aircraft.getMesh();
+                if (mesh && window.Terrain && window.Terrain.fireProjectile) {
+                    const pos = Aircraft.getWorldPosition();
+                    window.Terrain.fireProjectile(pos, mesh.quaternion);
+                }
+            }
         });
         window.addEventListener('keyup', (e) => {
             this.keys[e.key.toLowerCase()] = false; this.keys[e.code] = false;

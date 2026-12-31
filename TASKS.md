@@ -42,7 +42,7 @@
      - `FIRE` (feuert Bordkanone/Raketen ab).
   3. Prüfe mit `node test.js` und aktualisiere `ARCHITECTURE.md`.
 
-- [ ] Aufgabe 5 (10-Ringe-Parcours, Himmels-Ziele, Waffen & Web-Audio-Sound):
+- [x] Aufgabe 5 (10-Ringe-Parcours, Himmels-Ziele, Waffen & Web-Audio-Sound):
   Erweitere `terrain.js`, `aircraft.js`, `hud.js` und `main.js`:
   1. 10-Ringe-Parcours: Platziere 10 große leuchtende `TorusGeometry`-Ringe (Radius `18`) in einer abwechslungsreichen Flugroute nach der Startbahn (über Tal, Wasser und Berge). Der jeweils nächste aktive Ring pulsiert hellgrün/gold und ein Wegpunkt-Pfeil im HUD zeigt seine Richtung an. Durchfliegen erhöht `sim.ringsPassed` und gibt `100` Punkte.
   2. Ziele & Bordwaffen: Platziere 8 schwebende Ziel-Drohnen/Ballons im Luftraum. Beim Drücken von `FIRE` feuert der Jet leuchtende Projektile/Raketen in Flugrichtung (`-Z`), die bei Treffer eine Partikel-Explosion auslösen und `250` Punkte geben.

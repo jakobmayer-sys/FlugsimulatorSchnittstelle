@@ -31,6 +31,7 @@ function init() {
     scene.background = new THREE.Color(0x87ceeb);
 
     camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 5000);
+    window.activeCamera = camera;
 
     Terrain.init(scene);
     Aircraft.init(scene);
@@ -57,7 +58,8 @@ function animate(timestamp) {
     if (!window.SIM.paused) {
         Controls.update(dt, window.SIM);
         Aircraft.update(dt, window.SIM);
-        Terrain.update(Aircraft.getWorldPosition());
+        Terrain.update(Aircraft.getWorldPosition(), dt);
+        if (window.Sound) window.Sound.update(window.SIM, dt);
         HUD.update(dt, window.SIM);
 
         const jetMesh = Aircraft.getMesh();

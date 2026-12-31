@@ -116,6 +116,33 @@ html, body {
     box-shadow: 0 0 6px #00ffcc;
 }
 
+#hud-waypoint-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: #00ffcc;
+    pointer-events: none;
+    text-shadow: 0 0 6px #00ffcc;
+    display: none;
+    z-index: 15;
+}
+
+#hud-waypoint-dist {
+    position: absolute;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #00ffcc;
+    pointer-events: none;
+    font-family: monospace;
+    text-shadow: 0 0 4px #00ffcc;
+    display: none;
+    z-index: 15;
+}
+
 #touch-zone {
     position: absolute;
     bottom: 20px;

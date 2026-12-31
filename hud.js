@@ -63,7 +63,14 @@ window.HUD = {
 
         if (btnFire) {
             btnFire.addEventListener('click', () => {
-                sim.score += 25;
+                const mesh = Aircraft.getMesh();
+                if (mesh && window.Terrain && window.Terrain.fireProjectile) {
+                    const pos = Aircraft.getWorldPosition();
+                    window.Terrain.fireProjectile(pos, mesh.quaternion);
+                } else if (window.Sound) {
+                    window.Sound.playFire();
+                    sim.score += 25;
+                }
             });
         }
     },
@@ -77,6 +84,8 @@ window.HUD = {
         const badgeRings = document.getElementById('badge_rings');
         const badgeScore = document.getElementById('badge_score');
         const horizonIndicator = document.getElementById('horizon-indicator');
+        const waypointArrow = document.getElementById('hud-waypoint-arrow');
+        const waypointDist = document.getElementById('hud-waypoint-dist');
 
         if (valSpd) valSpd.textContent = Math.round(sim.speed);
         const altFt = Math.round(sim.altitude * 3.28084);
@@ -94,6 +103,34 @@ window.HUD = {
             const pitchPx = sim.pitch * 30;
             const rollDeg = sim.roll * (180 / Math.PI);
             horizonIndicator.style.transform = `translate(-50%, -50%) translateY(${pitchPx}px) rotate(${-rollDeg}deg)`;
+        }
+
+        if (window.Terrain && window.Terrain.rings && window.Terrain.activeRingIndex < window.Terrain.rings.length) {
+            const activeRing = window.Terrain.rings[window.Terrain.activeRingIndex];
+            const jetPos = Aircraft.getWorldPosition();
+            const dist = jetPos.distanceTo(activeRing.position);
+            if (waypointDist) {
+                waypointDist.style.display = 'block';
+                waypointDist.textContent = Math.round(dist) + 'm';
+            }
+            if (waypointArrow && window.activeCamera) {
+                waypointArrow.style.display = 'block';
+                const ringPosScreen = activeRing.position.clone();
+                ringPosScreen.project(window.activeCamera);
+                if (ringPosScreen.z < 1.0) {
+                    const x = (ringPosScreen.x * 0.5 + 0.5) * window.innerWidth;
+                    const y = (-(ringPosScreen.y * 0.5) + 0.5) * window.innerHeight;
+                    waypointArrow.style.left = x + 'px';
+                    waypointArrow.style.top = y + 'px';
+                    waypointArrow.style.transform = 'translate(-50%, -50%)';
+                } else {
+                    waypointArrow.style.left = (window.innerWidth / 2) + 'px';
+                    waypointArrow.style.top = (window.innerHeight / 2 - 60) + 'px';
+                }
+            }
+        } else {
+            if (waypointArrow) waypointArrow.style.display = 'none';
+            if (waypointDist) waypointDist.style.display = 'none';
         }
     }
 };
